@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EntertainmentHub - Movies, Anime & TV Shows</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>EntertainmentHub</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-category="all">All</a>
+                <a href="#" class="nav-link" data-category="tv">TV Shows</a>
+                <a href="#" class="nav-link" data-category="anime">Anime</a>
+                <a href="#" class="nav-link" data-category="cartoon">Cartoons</a>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#" class="nav-link you-link" id="youTab">
+                    <i class="fas fa-user-circle"></i>
+                    <span>You</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Favorite Show</h1>
+            <p>Explore thousands of movies, anime, cartoons, and TV shows</p>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search for shows, anime, cartoons...">
+                    <button class="search-btn" id="searchBtn">Search</button>
+                </div>
+                <div class="trending-searches">
+                    <span>Trending:</span>
+                    <button class="trending-tag" data-query="attack on titan">Attack on Titan</button>
+                    <button class="trending-tag" data-query="breaking bad">Breaking Bad</button>
+                    <button class="trending-tag" data-query="naruto">Naruto</button>
+                    <button class="trending-tag" data-query="the office">The Office</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <h2 id="sectionTitle">Popular Shows</h2>
+                <div class="filter-options">
+                    <select id="genreFilter">
+                        <option value="">All Genres</option>
+                        <option value="Action">Action</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Animation">Animation</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Crime">Crime</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Thriller">Thriller</option>
+                    </select>
+                    <select id="sortOption">
+                        <option value="popularity">Sort by Popularity</option>
+                        <option value="rating">Sort by Rating</option>
+                        <option value="name">Sort by Name</option>
+                        <option value="year">Sort by Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p>Loading amazing content...</p>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid" id="contentGrid"></div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container" id="loadMoreContainer">
+                <button class="load-more-btn" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Shows
+                </button>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results hidden" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No results found</h3>
+                <p>Try adjusting your search or filters</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Show Details Modal -->
+    <div class="modal" id="showModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div class="modal" id="userProfileModal">
+        <div class="modal-content user-profile-modal">
+            <button class="modal-close" id="userProfileModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="userProfileModalBody">
+                <!-- User profile content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Section -->
+    <section class="comments-section">
+        <div class="container">
+            <div class="comments-container">
+                <h2><i class="fas fa-comments"></i> Community Discussion</h2>
+                
+                <!-- Comment Form -->
+                <div class="comment-form-container">
+                    <form id="commentForm" class="comment-form">
+                        <div class="form-header">
+                            <i class="fas fa-user-circle"></i>
+                            <h3>Share Your Thoughts</h3>
+                            <p class="login-prompt" id="commentLoginPrompt">
+                                <a href="#" id="loginLink">Login</a> to join the discussion
+                            </p>
+                        </div>
+                        <div class="form-group" id="commentInputContainer">
+                            <textarea id="commentText" placeholder="Write your comment here..." rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-comment-btn">
+                            <i class="fas fa-paper-plane"></i> Post Comment
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Comments List -->
+                <div class="comments-list" id="commentsList">
+                    <!-- Sample Comments -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="comment-info">
+                                <h4 class="comment-author">MovieFan123</h4>
+                                <span class="comment-date">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="comment-content">
+                            <p>Great platform for discovering new shows! The search functionality works perfectly.</p>
+                        </div>
+                        <div class="comment-actions">
+                            <button class="comment-action-btn like-btn">
+                                <i class="fas fa-heart"></i> <span>12</span>
+                            </button>
+                            <button class="comment-action-btn reply-btn">
+                                <i class="fas fa-reply"></i> Reply
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar" style="background: linear-gradient(135deg, #fd79a8, #6c5ce7);">
+                                <span>AS</span>
+                            </div>
+                            <div class="comment-info">
+                                <h4 class="comment-author">AnimeWatcher</h4>
+                                <span class="comment-date">5 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="comment-content">
+                            <p>Love the TVMaze API integration! Found some amazing anime series through this site.</p>
+                        </div>
+                        <div class="comment-actions">
+                            <button class="comment-action-btn like-btn">
+                                <i class="fas fa-heart"></i> <span>8</span>
+                            </button>
+                            <button class="comment-action-btn reply-btn">
+                                <i class="fas fa-reply"></i> Reply
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar" style="background: linear-gradient(135deg, #00cec9, #0984e3);">
+                                <span>TC</span>
+                            </div>
+                            <div class="comment-info">
+                                <h4 class="comment-author">TVShowCritic</h4>
+                                <span class="comment-date">1 day ago</span>
+                            </div>
+                        </div>
+                        <div class="comment-content">
+                            <p>The detailed show information and cast listings are really helpful. Keep up the good work!</p>
+                        </div>
+                        <div class="comment-actions">
+                            <button class="comment-action-btn like-btn">
+                                <i class="fas fa-heart"></i> <span>15</span>
+                            </button>
+                            <button class="comment-action-btn reply-btn">
+                                <i class="fas fa-reply"></i> Reply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="load-more-comments-btn" id="loadMoreComments">
+                    <i class="fas fa-plus"></i> Load More Comments
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-film"></i> EntertainmentHub</h3>
+                    <p>Your ultimate destination for discovering movies, anime, cartoons, and TV shows.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#">Home</a>
+                    <a href="#">Popular Shows</a>
+                    <a href="#">New Releases</a>
+                    <a href="#">Top Rated</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <a href="#">TV Shows</a>
+                    <a href="#">Anime</a>
+                    <a href="#">Cartoons</a>
+                    <a href="#">Movies</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EntertainmentHub. Powered by TVMaze API. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
